@@ -1,0 +1,12 @@
+=== APLIKASI PENGHITUNG KATA ===
+
+Voice User Interface (VUI) adalah jenis antarmuka pengguna yang memungkinkan interaksi antara manusia dan perangkat atau aplikasi melalui perintah suara dan respons suara. VUI merupakan sistem yang utuh dan komprehensif yang dirancang untuk menjalankan suatu tugas atau fungsi.
+
+VUI menggunakan teknologi Speech Recognition (untuk memahami kata-kata pengguna) dan juga teknologi lain seperti Natural Language Processing (NLP) untuk memahami maksud dari ucapan tersebut, serta Speech Synthesis (Text-to-Speech) untuk menghasilkan respons suara.
+
+Fokus utama VUI adalah pada interaksi, perintah, dan respons dua arah secara keseluruhan, menjadikannya pengganti antarmuka tradisional (seperti tombol atau layar sentuh).
+
+Jumlah Kata: 92
+Jumlah Karakter: 623
+Jumlah Kalimat: 4
+Jumlah Paragraf: 3
