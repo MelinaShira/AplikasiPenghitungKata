@@ -5,6 +5,7 @@
 package view;
 
 import controller.KataController;
+import model.KataModel;
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -16,6 +17,7 @@ import java.io.FileWriter;
  */
 public class FrmPenghitungKata extends javax.swing.JFrame {
     
+    private KataModel model;
     private KataController controller;
     private DocumentListener autoListener;
     private boolean isAutoMode = true;
@@ -26,11 +28,12 @@ public class FrmPenghitungKata extends javax.swing.JFrame {
     public FrmPenghitungKata() {
         initComponents();
         
-        controller = new KataController();
+        model = new KataModel();
+        controller = new KataController(model);
+        
         txtAreaTeks.setLineWrap(true);
         txtAreaTeks.setWrapStyleWord(true);
         
-        // Buat DocumentListener tapi jangan aktifkan dulu
         autoListener = new DocumentListener() {
             @Override
             public void insertUpdate(DocumentEvent e) { if (isAutoMode) updateHasil(); }
@@ -40,7 +43,6 @@ public class FrmPenghitungKata extends javax.swing.JFrame {
             public void changedUpdate(DocumentEvent e) { if (isAutoMode) updateHasil(); }
         };
 
-        // Tambahkan listener
         txtAreaTeks.getDocument().addDocumentListener(autoListener);
         updateHasil();
     }
@@ -240,10 +242,9 @@ public class FrmPenghitungKata extends javax.swing.JFrame {
     }//GEN-LAST:event_btnSimpanActionPerformed
 
     private void txtCariKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtCariKeyReleased
-        String teks = txtAreaTeks.getText();
-        String kataCari = txtCari.getText();
-        int jumlah = controller.cariKemunculan(teks, kataCari);
-        lblHasilCari.setText("Kemunculan: " + jumlah + " kali");
+        model.setKataCari(txtCari.getText());
+        controller.prosesHitung();
+        tampilkanHasil();
     }//GEN-LAST:event_txtCariKeyReleased
 
     private void cmbModeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbModeActionPerformed
@@ -323,25 +324,56 @@ public class FrmPenghitungKata extends javax.swing.JFrame {
     
     // === Method Hitung Realtime ===
     private void updateHasil() {
-        String teks = txtAreaTeks.getText();
-        lblJumlahKata.setText("Jumlah Kata: " + controller.hitungKata(teks));
-        lblJumlahKarakter.setText("Jumlah Karakter: " + controller.hitungKarakter(teks));
-        lblJumlahKalimat.setText("Jumlah Kalimat: " + controller.hitungKalimat(teks));
-        lblJumlahParagraf.setText("Jumlah Paragraf: " + controller.hitungParagraf(teks));
+        model.setTeks(txtAreaTeks.getText());
+        controller.prosesHitung();
+        tampilkanHasil();
     }
     
-    // === Method Simpan File ===
+    // === Method tampilkanHasil ===
+    private void tampilkanHasil() {
+        lblJumlahKata.setText("Jumlah Kata: " + model.getJumlahKata());
+        lblJumlahKarakter.setText("Jumlah Karakter: " + model.getJumlahKarakter());
+        lblJumlahKalimat.setText("Jumlah Kalimat: " + model.getJumlahKalimat());
+        lblJumlahParagraf.setText("Jumlah Paragraf: " + model.getJumlahParagraf());
+        lblHasilCari.setText("Kemunculan: " + model.getKemunculan() + " kali");
+    }
+    
+    // === Method Simpan File ke Text (.txt) ===
     private void simpanKeFile() {
         try {
-            FileWriter writer = new FileWriter("hasil_penghitungan.txt");
-            writer.write("=== APLIKASI PENGHITUNG KATA ===\n\n");
-            writer.write(txtAreaTeks.getText() + "\n\n");
-            writer.write(lblJumlahKata.getText() + "\n");
-            writer.write(lblJumlahKarakter.getText() + "\n");
-            writer.write(lblJumlahKalimat.getText() + "\n");
-            writer.write(lblJumlahParagraf.getText() + "\n");
-            writer.close();
-            JOptionPane.showMessageDialog(this, "Teks dan hasil berhasil disimpan ke file!");
+            // Buka dialog penyimpanan
+            JFileChooser fileChooser = new JFileChooser();
+            fileChooser.setDialogTitle("Simpan Hasil Penghitungan");
+            fileChooser.setSelectedFile(new java.io.File("hasil_penghitungan.txt"));
+
+            int userSelection = fileChooser.showSaveDialog(this);
+            if (userSelection == JFileChooser.APPROVE_OPTION) {
+                java.io.File fileToSave = fileChooser.getSelectedFile();
+
+                // Pastikan ekstensi .txt
+                String filePath = fileToSave.getAbsolutePath();
+                if (!filePath.toLowerCase().endsWith(".txt")) {
+                    filePath += ".txt";
+                }
+
+                // Tulis ke file .txt
+                FileWriter writer = new FileWriter(filePath);
+                writer.write("=== HASIL APLIKASI PENGHITUNG KATA ===\n\n");
+                writer.write("Teks yang Dimasukkan:\n");
+                writer.write(model.getTeks() + "\n\n");
+                writer.write("Jumlah Kata      : " + model.getJumlahKata() + "\n");
+                writer.write("Jumlah Karakter  : " + model.getJumlahKarakter() + "\n");
+                writer.write("Jumlah Kalimat   : " + model.getJumlahKalimat() + "\n");
+                writer.write("Jumlah Paragraf  : " + model.getJumlahParagraf() + "\n");
+                writer.write("Kata Dicari      : " + model.getKataCari() + "\n");
+                writer.write("Kemunculan Kata  : " + model.getKemunculan() + " kali\n");
+                writer.write("\n========================================");
+                writer.close();
+
+                JOptionPane.showMessageDialog(this, 
+                    "Berhasil disimpan ke file:\n" + filePath,
+                    "Sukses", JOptionPane.INFORMATION_MESSAGE);
+            }
         } catch (Exception e) {
             JOptionPane.showMessageDialog(this, "Gagal menyimpan file: " + e.getMessage());
         }
@@ -349,13 +381,10 @@ public class FrmPenghitungKata extends javax.swing.JFrame {
     
     // === Method Clear ===
     private void clearForm() {
+        model.clear();
         txtAreaTeks.setText("");
         txtCari.setText("");
-        lblJumlahKata.setText("Jumlah Kata: 0");
-        lblJumlahKarakter.setText("Jumlah Karakter: 0");
-        lblJumlahKalimat.setText("Jumlah Kalimat: 0");
-        lblJumlahParagraf.setText("Jumlah Paragraf: 0");
-        lblHasilCari.setText("Kemunculan: 0 kali");
+        tampilkanHasil();
         
         txtAreaTeks.requestFocus();
     }

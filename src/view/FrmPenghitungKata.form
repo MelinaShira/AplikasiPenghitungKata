@@ -77,12 +77,10 @@
                           <EmptySpace type="separate" max="-2" attributes="0"/>
                           <Component id="txtCari" min="-2" pref="263" max="-2" attributes="0"/>
                       </Group>
-                      <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
-                          <Component id="lblJumlahParagraf" alignment="0" pref="190" max="32767" attributes="0"/>
-                          <Component id="lblJumlahKalimat" alignment="0" max="32767" attributes="0"/>
-                          <Component id="lblJumlahKarakter" alignment="0" max="32767" attributes="0"/>
-                          <Component id="lblJumlahKata" alignment="0" max="32767" attributes="0"/>
-                      </Group>
+                      <Component id="lblJumlahParagraf" alignment="0" max="32767" attributes="0"/>
+                      <Component id="lblJumlahKalimat" alignment="0" max="32767" attributes="0"/>
+                      <Component id="lblJumlahKarakter" alignment="0" max="32767" attributes="0"/>
+                      <Component id="lblJumlahKata" alignment="0" max="32767" attributes="0"/>
                       <Component id="lblHasilCari" max="32767" attributes="0"/>
                   </Group>
                   <EmptySpace pref="74" max="32767" attributes="0"/>
