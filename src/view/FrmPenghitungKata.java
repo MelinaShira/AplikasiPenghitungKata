@@ -5,6 +5,10 @@
 package view;
 
 import controller.KataController;
+import java.awt.AlphaComposite;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.Image;
 import model.KataModel;
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
@@ -46,6 +50,34 @@ public class FrmPenghitungKata extends javax.swing.JFrame {
         txtAreaTeks.getDocument().addDocumentListener(autoListener);
         updateHasil();
     }
+    
+    public class BackgroundPanel extends JPanel {
+        private final Image image;
+
+        public BackgroundPanel() {
+            ImageIcon icon = new ImageIcon(getClass().getResource("/images/background.JPG"));
+            image = icon.getImage();
+            setOpaque(true);
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+            super.paintComponent(g);
+            ImageIcon icon = new ImageIcon(getClass().getResource("/images/background.JPG"));
+            Image image = icon.getImage();
+
+            // Ubah Graphics biasa ke Graphics2D
+            Graphics2D g2d = (Graphics2D) g.create();
+
+            // Atur level transparansi (0.0f = transparan penuh, 1.0f = solid)
+            float opacity = 0.5f; // Ubah nilainya sesuai keinginanmu
+
+            g2d.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, opacity));
+            g2d.drawImage(image, 0, 0, getWidth(), getHeight(), this);
+
+            g2d.dispose();
+        }
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -58,7 +90,7 @@ public class FrmPenghitungKata extends javax.swing.JFrame {
 
         PanelJudul = new javax.swing.JPanel();
         lblJudul = new javax.swing.JLabel();
-        MainPanel = new javax.swing.JPanel();
+        MainPanel = new BackgroundPanel();
         lblTeks = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtAreaTeks = new javax.swing.JTextArea();
@@ -78,6 +110,8 @@ public class FrmPenghitungKata extends javax.swing.JFrame {
         jSeparator2 = new javax.swing.JSeparator();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        PanelJudul.setBackground(new java.awt.Color(227, 217, 197));
 
         lblJudul.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         lblJudul.setText("Aplikasi Penghitung Kata");
@@ -181,11 +215,10 @@ public class FrmPenghitungKata extends javax.swing.JFrame {
                         .addComponent(lblPencarian)
                         .addGap(18, 18, 18)
                         .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, 263, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, MainPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addComponent(lblJumlahParagraf, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 190, Short.MAX_VALUE)
-                        .addComponent(lblJumlahKalimat, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(lblJumlahKarakter, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(lblJumlahKata, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(lblJumlahParagraf, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblJumlahKalimat, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblJumlahKarakter, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblJumlahKata, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lblHasilCari, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap(74, Short.MAX_VALUE))
             .addComponent(jSeparator2, javax.swing.GroupLayout.Alignment.TRAILING)
